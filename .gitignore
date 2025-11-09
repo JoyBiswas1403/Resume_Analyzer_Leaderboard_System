@@ -1,0 +1,28 @@
+# Node
+web/node_modules
+web/.next
+web/package-lock.json
+
+# Python
+backend/__pycache__/
+backend/.venv/
+backend/venv/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite
+backend/data/
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Build artifacts
+*.log
+*.zip
+*.pdf
+__pycache__/
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,12 @@
+fastapi==0.115.2
+uvicorn==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.9
+sqlmodel==0.0.22
+textstat==0.7.4
+python-docx==1.1.2
+PyMuPDF==1.24.11
+
+scikit-learn==1.5.2
+
+reportlab==4.2.5
