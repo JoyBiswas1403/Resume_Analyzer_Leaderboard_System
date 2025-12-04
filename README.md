@@ -1,4 +1,4 @@
-# 🚀 Resume Analyzer & AI Career Coach
+# 🚀 Resume Analyzer with Leaderboard System
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Next.js](https://img.shields.io/badge/Next.js-14-black)
