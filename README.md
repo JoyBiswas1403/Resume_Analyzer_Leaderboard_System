@@ -1,71 +1,119 @@
-# AI Resume Analyzer (MVP)
+# 🚀 Resume Analyzer & AI Career Coach
 
-A production-ready scaffold of an AI-powered Resume Analyzer with a leaderboard and the dashboard UI you requested.
-This ships with:
-- **Next.js (App Router, TS)** frontend (dark, glassmorphic UI; gauge, readability bars, right-rail leaderboard)
-- **FastAPI** backend with endpoints: `/health`, `/upload`, `/score`, `/leaderboard`, `/history`, `/ats-sim`, `/rewrites`
-- **SQLite** persistence (simple leaderboard + history)
-- **Docker Compose** to run both services
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green)
+![AI Powered](https://img.shields.io/badge/AI-Gemini%20%2F%20OpenAI-purple)
 
-> This is an MVP scaffold you can run immediately. The parsing/scoring are modular and already wired;
-> extend `backend/app/parsing.py` and `backend/app/scoring.py` for deeper logic (ATS, JD match, embeddings, etc.).
+**Transform your resume into a job-winning document with instant AI-powered insights.**
 
-## Quick start (no Docker)
+Resume Analyzer is a modern, full-stack application that uses advanced LLMs (Gemini 1.5 Pro / OpenAI) to score resumes, provide actionable feedback, and even rewrite weak sections. It features a gamified leaderboard, battle mode, and a mock interview coach.
 
-### Backend
+---
+
+## ✨ Key Features
+
+### 🧠 AI-Powered Analysis
+- **Instant Scoring**: Get a 0-100 score based on Impact, Structure, and Skills match.
+- **Magic Rewrite**: Select any bullet point and let AI rewrite it to be more impactful (STAR method).
+- **ATS Simulator**: See exactly what Applicant Tracking Systems see.
+- **Mock Interview**: Practice with an AI recruiter that asks questions based on *your* resume.
+
+### 🎮 Gamification & Social
+- **Leaderboard**: Compete with others in Global, Gold, Silver, and Bronze leagues.
+- **Resume Battle**: Compare two versions of your resume side-by-side to see which wins.
+- **Roast My Resume**: Share your resume publicly and get feedback from the community.
+- **Badges**: Earn badges like "Top 1% Impact" or "ATS Friendly".
+
+### ⚡ Modern Tech Stack
+- **Frontend**: Next.js 14, TypeScript, Framer Motion, Clerk Auth.
+- **Backend**: FastAPI, LangChain, ChromaDB (Vector Store), Celery + Redis.
+- **Storage**: MinIO (S3 Compatible) / Local Storage.
+- **Database**: PostgreSQL / SQLite (Local Dev).
+
+---
+
+## 🛠️ Getting Started (Local Development)
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+
+- Docker (Optional, for full stack)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/resume-analyzer.git
+cd resume-analyzer
+```
+
+### 2. Backend Setup
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m venv venv
+# Windows
+.\venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+
+pip install -r requirements-local.txt
+```
+
+**Environment Variables**:
+Create a `.env` file in `backend/` (or pass inline):
+```env
+APP_ENV=dev
+DB_URL=sqlite:///data/app.db
+GEMINI_API_KEY=your_gemini_key
+# or OPENAI_API_KEY=your_openai_key
+USE_LOCAL_STORAGE=true
+```
+
+**Run Server**:
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-### Frontend
+### 3. Frontend Setup
 ```bash
 cd web
-npm install
-npm run dev
-# open http://localhost:3000
+npm install --legacy-peer-deps
 ```
 
-Create a `.env.local` in `web/` if needed:
-```
+**Environment Variables**:
+Create `.env.local` in `web/`:
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_key
+CLERK_SECRET_KEY=your_clerk_secret
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-## With Docker (recommended)
+**Run Client**:
 ```bash
-docker compose up --build
-# web: http://localhost:3000
-# api: http://localhost:8000/health
+npm run dev
 ```
+
+Visit `http://localhost:3000` to start analyzing!
 
 ---
 
-## API Endpoints (summary)
-- `GET /health` → `{status:"ok"}`
-- `POST /upload` (multipart file) → `{resumeId, parse}`
-- `POST /score` → `{scores, metrics, suggestions}`
-- `GET /leaderboard?scope=global` → leaderboard rows
-- `GET /history?resumeId=...` → versions
-- `POST /ats-sim` → ATS flags (heuristic MVP)
-- `POST /rewrites` → simple bullet rewrites (template-based)
+## 🚀 Deployment
 
-SQLite db file is created in `backend/data/app.db`. You can swap to Postgres by editing `backend/app/db.py`.
+### Frontend (Vercel)
+1. Push code to GitHub.
+2. Import project into Vercel.
+3. Set Environment Variables (`NEXT_PUBLIC_API_URL`, Clerk Keys).
+4. Deploy!
 
----
-
-## Project structure
-```
-/backend (FastAPI)
-/web     (Next.js App Router)
-docker-compose.yml
-```
+### Backend (Render / Railway)
+1. Use the provided `Dockerfile` in `backend/`.
+2. Set `APP_ENV=production`.
+3. Configure a managed PostgreSQL database.
+4. Deploy!
 
 ---
 
-## Notes
-- This ships with minimal but **error-free** functionality and typings. 
-- UI matches your reference (left nav, center panels, right metrics + leaderboard).
-- Extend `scoring.py` to change the rubric weights or add JD matching (embedding hooks are noted).
+## 🤝 Contributing
+Contributions are welcome! Please open an issue or submit a pull request.
 
+## 📄 License
+MIT License.

@@ -37,6 +37,7 @@ class LeaderboardRow(BaseModel):
     total: int
     match: int
     rank: int
+    resume_id: str
 
 class UploadResponse(BaseModel):
     resumeId: str

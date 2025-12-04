@@ -1,0 +1,44 @@
+import { render, screen } from '@testing-library/react'
+import Home from '../app/page'
+import '@testing-library/jest-dom'
+
+// Mock Clerk
+jest.mock("@clerk/nextjs", () => ({
+    SignedIn: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    SignedOut: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    SignInButton: () => <button>Sign In</button>,
+    UserButton: () => <button>User Profile</button>,
+    useUser: () => ({ isSignedIn: true, user: { id: 'user_123' } }),
+}));
+
+// Mock Lucide
+jest.mock("lucide-react", () => ({
+    Search: () => <div>Search</div>,
+    History: () => <div>History</div>,
+    Trophy: () => <div>Trophy</div>,
+    Settings: () => <div>Settings</div>,
+    Upload: () => <div>Upload</div>,
+    FileText: () => <div>FileText</div>,
+    AlertCircle: () => <div>AlertCircle</div>,
+    CheckCircle: () => <div>CheckCircle</div>,
+    XCircle: () => <div>XCircle</div>,
+    Loader2: () => <div>Loader2</div>,
+    ChevronRight: () => <div>ChevronRight</div>,
+    Award: () => <div>Award</div>,
+    Share2: () => <div>Share2</div>,
+    Download: () => <div>Download</div>,
+}));
+
+// Mock Next Navigation
+jest.mock("next/navigation", () => ({
+    useRouter: () => ({ push: jest.fn() }),
+}));
+
+describe('Home', () => {
+    it('renders the main heading', () => {
+        render(<Home />)
+        // Check for "Resume Analyzer" text which is in the header
+        const heading = screen.getByText(/Resume Analyzer/i)
+        expect(heading).toBeInTheDocument()
+    })
+})
